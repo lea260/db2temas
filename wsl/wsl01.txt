@@ -1,0 +1,22 @@
+wsl.exe --install
+@REM hablita plataforma de virtualizacion 
+@REM instalar wsl
+@REM instala ubuntu
+
+bcdedit /enum | findstr -i hypervisorlaunchtype
+@REM verificar estado de de wsl
+
+bcdedit /set hypervisorlaunchtype Auto
+@REM para que wsl funcione
+
+dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
+@REM es para wsl1, mecesrio para usar wsl2
+
+dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
+@REM es para wsl2
+
+Enable-WindowsOptionalFeature -Online -FeatureName VirtualMachinePlatform -NoRestart
+@REM hablita la virtualizacion
+
+wsl --install -d ubuntu
+@REM instala ubuntu -d por distribucion

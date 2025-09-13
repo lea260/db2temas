@@ -1,0 +1,15 @@
+https://apps.microsoft.com/detail/9MZ1SNWT0N5D?hl=en-us&gl=UY&ocid=pdpshare
+enlace a powerShell
+type: Powershell
+
+
+
+https://apps.microsoft.com/detail/9nblggh4nns1?hl=en-US&gl=UY
+enlace a App Installer winget.
+
+
+
+
+
+https://apps.microsoft.com/detail/9N0DX20HK701?hl=en-us&gl=UY&ocid=pdpshare
+windows terminal

@@ -1,0 +1,37 @@
+services:
+  db:
+    image: mysql:8.4.6
+    container_name: mysql_container
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: mi_base_de_datos
+      MYSQL_USER: user
+      MYSQL_PASSWORD: 123456
+    ports:
+      - "3307:3306"  # acceso desde tu máquina
+    volumes:
+      - my-db-volume:/var/lib/mysql
+    networks:
+      - app-network
+
+  phpmyadmin:
+    image: phpmyadmin:5.2.0
+    container_name: phpmyadmin_container
+    restart: always
+    environment:
+      PMA_HOST: db
+    ports:
+      - "8081:80"   # phpMyAdmin en localhost:8081
+    depends_on:
+      - db
+    volumes:
+      - ./temas-locales:/var/www/html/themes
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  my-db-volume:

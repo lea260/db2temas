@@ -1,0 +1,18 @@
+wsl --help 
+@REM ayuda wsl
+wsl -l -v
+@REM listar distribuciones
+wsl -l -o
+@REM listar distribucion disponibles
+wsl --install -d ubuntu-18.04
+@REM instala ubuntu 18.04
+wsl -d ubuntu-18.04
+@REM entrar a esa distro
+wsl -t ubuntu-18.04
+@REM termina la ejecucion
+wsl --unregister ubuntu-18.04
+@REM borra la distribucion
+wsl --update 
+@REM actualiza wsl
+wsl --set-default-version 2
+establece version por defecto
